@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖音店铺数据 - 多店数据采集助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .scenarios {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .scenario-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .scenario-icon {
+            font-size: 2.5rem;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .scenario-content h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .scenario-content p {
+            color: #666;
+            margin: 0;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 抖音店铺数据</h1>
+            <p class="subtitle">多店数据采集助手 | 让电商运营更高效</p>
+        </header>
+
+        <section class="card">
+            <h2 class="section-title">应用介绍</h2>
+            <div style="text-align: center; color: #666; line-height: 2; font-size: 1.1rem;">
+                <p>专为抖音电商打造的<strong>多店铺数据采集系统</strong>，帮助您高效管理多个店铺的运营数据。</p>
+                <p>一站式解决数据收集、汇总、分析难题，让数据驱动决策，提升运营效率。</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">核心功能</h2>
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">多店铺数据统一采集</h3>
+                    <p class="feature-desc">支持同时登录多个抖音店铺后台，自动采集交易数据、商品数据、用户数据等，无需手动切换账号。</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">自动生成报表</h3>
+                    <p class="feature-desc">智能汇总各店铺数据，自动生成可视化报表，支持导出 Excel、CSV 等多种格式，方便分享和归档。</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">数据汇总分析</h3>
+                    <p class="feature-desc">提供多维度数据分析，按店铺、日期、商品等维度统计分析，发现销售趋势和潜在商机。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">使用场景</h2>
+            <div class="scenarios">
+                <div class="scenario-item">
+                    <div class="scenario-icon">📱</div>
+                    <div class="scenario-content">
+                        <h3>电商运营数据监控</h3>
+                        <p>实时监控多个店铺的订单、销售额、转化率等关键指标，及时发现问题并优化运营策略。</p>
+                    </div>
+                </div>
+
+                <div class="scenario-item">
+                    <div class="scenario-icon">📋</div>
+                    <div class="scenario-content">
+                        <h3>销售统计分析</h3>
+                        <p>自动汇总销售数据，生成日报、周报、月报，为团队决策提供数据支持。</p>
+                    </div>
+                </div>
+
+                <div class="scenario-item">
+                    <div class="scenario-icon">📦</div>
+                    <div class="scenario-content">
+                        <h3>订单管理</h3>
+                        <p>统一管理所有店铺订单，快速查询、筛选、导出订单信息，提升订单处理效率。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2 style="margin-bottom: 20px; color: #667eea;">立即开始使用</h2>
+            <p style="margin-bottom: 30px; color: #666;">简单三步，开启高效数据管理</p>
+            <a href="mailto:xiaopengkun@live.cn?subject=抖音数据采集系统咨询" class="cta-button">联系我们</a>
+        </section>
+
+        <footer>
+            <p>© 2026 抖音店铺数据系统 | 专业的电商数据管理工具</p>
+            <p>联系邮箱: xiaopengkun@live.cn</p>
+            <div class="tech-stack">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">抖音开放平台 API</span>
+                <span class="tech-badge">数据分析</span>
+                <span class="tech-badge">自动化</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
